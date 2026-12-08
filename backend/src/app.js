@@ -57,6 +57,18 @@ function createApp({ db, config, jwtSecret, loginLimit = 10 }) {
     }
   });
 
+  // ---------- hello (public, demo HTTPS) ----------
+  app.get('/hello', (req, res) => {
+    res.json({
+      message: config.hello || 'Hello World',
+      project: config.name,
+      owner: config.owner || null,
+      route: config.route || null,
+      protocol: req.get('x-forwarded-proto') || req.protocol,
+      time: new Date().toISOString(),
+    });
+  });
+
   // ---------- auth ----------
   const loginLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
