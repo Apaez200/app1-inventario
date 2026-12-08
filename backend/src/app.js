@@ -60,12 +60,15 @@ function createApp({ db, config, jwtSecret, loginLimit = 10 }) {
   // ---------- hello (public, demo HTTPS) ----------
   app.get('/hello', (req, res) => {
     res.json({
+      hello: 'world',
       message: config.hello || 'Hello World',
-      project: config.name,
-      owner: config.owner || null,
+      service: 'pmng-api',
+      owner: 'Isaac Jimenez',
       route: config.route || null,
-      protocol: req.get('x-forwarded-proto') || req.protocol,
-      time: new Date().toISOString(),
+      secure: (req.get('x-forwarded-proto') || req.protocol) === 'https',
+      stack: ['Node.js 20', 'Express', 'MySQL 8', 'Docker', 'Jenkins', 'nginx'],
+      uptime_seconds: Math.round(process.uptime()),
+      timestamp: new Date().toISOString(),
     });
   });
 
