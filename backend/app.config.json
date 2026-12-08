@@ -1,5 +1,5 @@
 {
-  "name": "StockPyme",
+  "name": "PMNG",
   "statuses": [
     "disponible",
     "agotado",
@@ -18,5 +18,8 @@
       "Limpieza",
       "Artículos de limpieza"
     ]
-  ]
+  ],
+  "owner": "Isaac",
+  "route": "pmng-https-isaac",
+  "hello": "Hello World desde PMNG de Isaac via HTTPS"
 }
