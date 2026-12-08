@@ -75,3 +75,10 @@ test('token for deactivated account is rejected', async () => {
   const res = await request(app, 'GET', '/stats', { token });
   assert.strictEqual(res.status, 401);
 });
+
+test('GET /hello responds with the hello message', async () => {
+  const app = createApp({ db: fakeDb(null), config: { ...config, hello: 'Hola' }, jwtSecret: SECRET });
+  const res = await request(app, 'GET', '/hello');
+  assert.strictEqual(res.status, 200);
+  assert.strictEqual(res.json.message, 'Hola');
+});

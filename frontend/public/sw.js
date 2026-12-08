@@ -1,7 +1,7 @@
 'use strict';
 // Service worker: app shell (stale-while-revalidate) + API reads (network-first, cache fallback).
-const SHELL = 'shell-v1';
-const API = 'api-v1';
+const SHELL = 'shell-v2';
+const API = 'api-v2';
 const SHELL_FILES = ['./', 'index.html', 'styles.css', 'config.js', 'app.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -16,7 +16,7 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-const isApi = (url) => /\/api-\d+\//.test(url.pathname);
+const isApi = (url) => /\/api-[^/]+\//.test(url.pathname);
 
 self.addEventListener('fetch', (event) => {
   const req = event.request;
