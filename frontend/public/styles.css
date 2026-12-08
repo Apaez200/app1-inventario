@@ -1,5 +1,5 @@
 :root {
-  --brand: #2563eb;
+  --brand: #dc2626;
   --brand-dark: color-mix(in srgb, var(--brand) 80%, #000);
   --brand-soft: color-mix(in srgb, var(--brand) 10%, #fff);
   --bg: #f4f6fb;

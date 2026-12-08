@@ -1,8 +1,8 @@
 window.APP_CONFIG = {
-  "api": "api-1",
-  "name": "StockPyme jajaja v2",
-  "tagline": "Inventario simple para tiendas pequeñas",
-  "color": "#2563eb",
+  "api": "api-pmng-https-isaac",
+  "name": "PMNG",
+  "tagline": "Proyecto PMNG de Isaac sobre HTTPS",
+  "color": "#dc2626",
   "userRoleLabel": "Empleado",
   "labels": {
     "catalog": "Categorías",
