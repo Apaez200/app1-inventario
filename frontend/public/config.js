@@ -1,6 +1,6 @@
 window.APP_CONFIG = {
   "api": "api-1",
-  "name": "StockPyme",
+  "name": "StockPyme jajaja",
   "tagline": "Inventario simple para tiendas pequeñas",
   "color": "#2563eb",
   "userRoleLabel": "Empleado",
