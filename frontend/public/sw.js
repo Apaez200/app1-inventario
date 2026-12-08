@@ -1,8 +1,8 @@
 'use strict';
 // Service worker: app shell (stale-while-revalidate) + API reads (network-first, cache fallback).
-const SHELL = 'shell-v2';
+const SHELL = 'shell-v3';
 const API = 'api-v2';
-const SHELL_FILES = ['./', 'index.html', 'styles.css', 'config.js', 'app.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const SHELL_FILES = ['./', 'index.html', 'styles.css', 'theme.css', 'config.js', 'app.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(SHELL).then((c) => c.addAll(SHELL_FILES)).then(() => self.skipWaiting()));
