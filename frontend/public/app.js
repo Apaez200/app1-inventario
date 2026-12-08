@@ -127,17 +127,23 @@
   // ---------- auth screen ----------
   function renderAuth() {
     let mode = 'login';
-    const root = h('div', { class: 'auth-wrap' });
+    const T = Object.assign({ login: 'Iniciar sesión', register: 'Registrarme', submit: 'Entrar', create: 'Crear cuenta',
+      email: 'Correo', password: 'Contraseña' }, C.authTexts || {});
+    const root = h('div', { class: `auth-wrap auth-${C.authTheme || 'default'}` });
+    const hero = C.hero ? h('aside', { class: 'auth-hero' },
+      C.hero.badge && h('span', { class: 'auth-badge' }, C.hero.badge),
+      h('h2', {}, C.hero.title), h('p', {}, C.hero.text),
+      h('ul', {}, (C.hero.points || []).map((p) => h('li', {}, p)))) : null;
     const draw = () => {
       const err = h('div', { class: 'field-error', role: 'alert' });
       const name = h('input', { id: 'name', autocomplete: 'name', maxlength: 80 });
       const email = h('input', { id: 'email', type: 'email', autocomplete: 'email', required: true });
       const pass = h('input', { id: 'password', type: 'password', autocomplete: mode === 'login' ? 'current-password' : 'new-password', required: true });
-      const submit = h('button', { class: 'btn block', type: 'submit' }, mode === 'login' ? 'Entrar' : 'Crear cuenta');
+      const submit = h('button', { class: 'btn block', type: 'submit' }, mode === 'login' ? T.submit : T.create);
       const form = h('form', { novalidate: true },
         mode === 'register' && h('div', {}, h('label', { for: 'name' }, 'Nombre'), name),
-        h('label', { for: 'email' }, 'Correo'), email,
-        h('label', { for: 'password' }, 'Contraseña'), pass,
+        h('label', { for: 'email' }, T.email), email,
+        h('label', { for: 'password' }, T.password), pass,
         mode === 'register' && h('div', { class: 'field-error', style: 'color:var(--muted)' }, 'Mínimo 8 caracteres con letras y números.'),
         err, submit);
       form.addEventListener('submit', async (e) => {
@@ -153,13 +159,14 @@
           render();
         } catch (ex) { err.textContent = ex.message; } finally { submit.disabled = false; }
       });
-      root.replaceChildren(h('div', { class: 'auth-card' },
+      const card = h('div', { class: 'auth-card' },
         h('div', { class: 'logo', 'aria-hidden': 'true' }, C.name[0]),
         h('h1', {}, C.name), h('p', { class: 'tag' }, C.tagline),
         h('div', { class: 'tabs', role: 'tablist' },
-          h('button', { class: mode === 'login' ? 'active' : '', type: 'button', onclick: () => { mode = 'login'; draw(); } }, 'Iniciar sesión'),
-          h('button', { class: mode === 'register' ? 'active' : '', type: 'button', onclick: () => { mode = 'register'; draw(); } }, 'Registrarme')),
-        form));
+          h('button', { class: mode === 'login' ? 'active' : '', type: 'button', onclick: () => { mode = 'login'; draw(); } }, T.login),
+          h('button', { class: mode === 'register' ? 'active' : '', type: 'button', onclick: () => { mode = 'register'; draw(); } }, T.register)),
+        form);
+      root.replaceChildren(...[hero, card].filter(Boolean));
     };
     draw();
     return root;
