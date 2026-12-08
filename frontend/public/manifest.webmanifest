@@ -1,13 +1,13 @@
 {
-  "name": "StockPyme",
-  "short_name": "StockPyme",
-  "description": "Inventario simple para tiendas pequeñas",
+  "name": "PMNG Isaac",
+  "short_name": "PMNG",
+  "description": "Proyecto PMNG de Isaac sobre HTTPS",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "lang": "es",
   "background_color": "#f4f6fb",
-  "theme_color": "#2563eb",
+  "theme_color": "#dc2626",
   "icons": [
     {
       "src": "icon-192.png",
